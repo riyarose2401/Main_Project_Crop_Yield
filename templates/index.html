@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Yield Prediction</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">🌱 Crop Yield Prediction</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+        </div>
+    </nav>
+
+    <div class="main">
+
+        <div class="content">
+
+            <h1>Crop Yield Prediction</h1>
+
+            <p>
+                Select a crop to get started and discover its
+                expected yield based on various factors.
+            </p>
+
+            <form action="/details" method="POST">
+
+                <select name="crop" required>
+                    <option value="">🌱 Select Crop</option>
+                    <option value="Rice">Rice</option>
+                    <option value="Potato">Potato</option>
+                    <option value="Wheat">Wheat</option>
+                    <option value="Cotton">Cotton</option>
+                    <option value="Maize">Maize</option>
+                    <option value="Sugarcane">Sugarcane</option>
+                </select>
+
+                <br>
+
+                <button type="submit">
+                    ➜ Get Details
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
