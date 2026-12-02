@@ -6,12 +6,19 @@ import joblib
 import os
 
 app = Flask(__name__)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODELS_DIR = os.path.join(BASE_DIR, 'models')
 
 
 # Home Page
 @app.route('/')
 def home():
     return render_template('index.html')
+
+
+@app.route('/about')
+def about():
+    return render_template('about.html')
 
 
 # Crop Details Page
@@ -39,10 +46,7 @@ def predict():
         return "Please select a crop"
 
     # Select the correct model
-    model_path = os.path.join(
-        'models',
-        crop.lower() + '_model.pkl'
-    )
+    model_path = os.path.join(MODELS_DIR, crop.lower() + '_model.pkl')
 
     if not os.path.exists(model_path):
         return "Model file not found: " + model_path
